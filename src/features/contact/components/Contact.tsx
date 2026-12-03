@@ -1,12 +1,11 @@
 'use client';
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import SectionHeader from '@/components/shared/SectionHeader';
 import { contactInfo, socialLinks } from '@/features/contact/data/contact';
-import { sendContactEmail } from '@/services/email';
+import { useContactForm } from '@/features/contact/hooks/useContactForm';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,57 +19,7 @@ export default function Contact() {
     socialLinks.find((s) => s.name.toLowerCase() === 'linkedin')?.href ||
     'https://www.linkedin.com/in/dasari-sriharikrishna/';
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    projectType: 'Web Application / SaaS',
-    budget: '',
-    message: '',
-  });
-
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus('error');
-      setErrorMessage('Please fill in your name, email, and project message.');
-      return;
-    }
-
-    setStatus('loading');
-    setErrorMessage('');
-
-    try {
-      const fullMessage = `Project Type: ${formData.projectType}\nBudget Range: ${formData.budget || 'Not specified'}\n\nMessage:\n${formData.message}`;
-      const result = await sendContactEmail({
-        name: formData.name,
-        email: formData.email,
-        message: fullMessage,
-      });
-
-      if (result.success) {
-        setStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          projectType: 'Web Application / SaaS',
-          budget: '',
-          message: '',
-        });
-      } else {
-        setStatus('error');
-        setErrorMessage(
-          result.error ||
-            'Failed to send message. Please email directly at dsriharik8432@gmail.com.'
-        );
-      }
-    } catch {
-      setStatus('error');
-      setErrorMessage('Something went wrong. Please reach out directly via email.');
-    }
-  };
+  const { formData, status, errorMessage, updateField, handleSubmit } = useContactForm();
 
   return (
     <section
@@ -185,7 +134,7 @@ export default function Contact() {
                     required
                     placeholder="Jane Doe"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => updateField('name', e.target.value)}
                   />
                 </div>
 
@@ -202,7 +151,7 @@ export default function Contact() {
                     required
                     placeholder="jane@company.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => updateField('email', e.target.value)}
                   />
                 </div>
               </div>
@@ -218,7 +167,7 @@ export default function Contact() {
                   <select
                     id="contact-project-type"
                     value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                    onChange={(e) => updateField('projectType', e.target.value)}
                     className="flex h-11 w-full rounded-xl border border-border/80 bg-secondary/50 px-3.5 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent transition-colors"
                   >
                     <option value="Web Application / SaaS">Web Application / SaaS</option>
@@ -242,7 +191,7 @@ export default function Contact() {
                     type="text"
                     placeholder="e.g. $1,000 - $3,000"
                     value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    onChange={(e) => updateField('budget', e.target.value)}
                   />
                 </div>
               </div>
@@ -260,7 +209,7 @@ export default function Contact() {
                   rows={4}
                   placeholder="Tell me about what you are looking to build, key goals, and any relevant timeline..."
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) => updateField('message', e.target.value)}
                 />
               </div>
 
