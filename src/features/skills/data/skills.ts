@@ -56,6 +56,7 @@ export const skillCategories: SkillCategory[] = [
       'Authentication',
       'RBAC',
       'API Integration',
+      'System Design',
     ],
   },
 
@@ -111,6 +112,7 @@ export const skillCategories: SkillCategory[] = [
     title: 'Engineering Practices',
     skills: [
       'Component Architecture',
+      'System Design',
       'Feature-Based Architecture',
       'Clean Architecture',
       'Reusable Components',

@@ -1,7 +1,29 @@
 import type { Metadata } from 'next';
+import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sora',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Dasari Sriharikrishna | Frontend Engineer | React.js & Next.js',
@@ -59,9 +81,7 @@ export const metadata: Metadata = {
 
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
-import { SmoothCursor } from '@/components/ui/smooth-cursor';
-import { Particles } from '@/components/ui/particles';
-import FloatingActions from '@/components/shared/FloatingActions';
+import { AmbientEffects } from '@/components/shared/AmbientEffects';
 
 export default function RootLayout({
   children,
@@ -69,26 +89,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jetbrainsMono.variable} ${sora.variable}`}
+    >
       <body className="font-sans antialiased relative">
-        <div className="print:hidden">
-          <SmoothCursor />
-          <Particles
-            className="fixed inset-0 -z-10"
-            quantity={70}
-            ease={80}
-            color="#ffffffff"
-            refresh
-          />
-        </div>
         <TooltipProvider>
           <Toaster
             position="top-right"
@@ -105,7 +112,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
-          <FloatingActions />
+          <AmbientEffects />
         </TooltipProvider>
       </body>
     </html>

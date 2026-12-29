@@ -1,13 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from '@/components/sections/Hero';
-import Journey from '@/features/about/components/Journey';
-import About from '@/features/about/components/About';
-import ServicesSection from '@/features/services/components/ServicesSection';
-import Contact from '@/features/contact/components/Contact';
+
+const Journey = dynamic(() => import('@/features/about/components/Journey'));
+const About = dynamic(() => import('@/features/about/components/About'));
+const ServicesSection = dynamic(() => import('@/features/services/components/ServicesSection'));
+const Contact = dynamic(() => import('@/features/contact/components/Contact'));
 
 gsap.registerPlugin(ScrollTrigger);
 

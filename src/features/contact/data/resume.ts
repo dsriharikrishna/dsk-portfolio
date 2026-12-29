@@ -70,7 +70,14 @@ export const resumeData = {
     ],
     'Back-end & Database': ['Node.js', 'Express.js', 'REST API', 'MySQL', 'MongoDB'],
     'Styling & UI': ['Tailwind CSS', 'Material-UI', 'Responsive Design', 'MUI'],
-    'Tools & Others': ['Git', 'GitHub', 'MERN Stack', 'OOP Principles', 'Performance Optimization'],
+    'Tools & Others': [
+      'System Design',
+      'Git',
+      'GitHub',
+      'MERN Stack',
+      'OOP Principles',
+      'Performance Optimization',
+    ],
   },
 
   projects: [

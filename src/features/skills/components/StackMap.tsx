@@ -13,7 +13,11 @@ const stackCategories: TechCategory[] = [
   { id: 'build', name: 'Build', items: ['Next.js', 'React', 'TypeScript', 'JavaScript'] },
   { id: 'design', name: 'Design', items: ['Tailwind', 'shadcn/ui', 'Magic UI', 'Framer Motion'] },
   { id: 'state', name: 'State', items: ['Redux Toolkit', 'Zustand', 'TanStack Query'] },
-  { id: 'backend', name: 'Backend', items: ['Node.js', 'Express', 'FastAPI', 'Python'] },
+  {
+    id: 'backend',
+    name: 'Backend',
+    items: ['Node.js', 'Express', 'FastAPI', 'Python', 'System Design'],
+  },
   { id: 'data', name: 'Data', items: ['PostgreSQL', 'MongoDB', 'Prisma', 'SQL'] },
   { id: 'ship', name: 'Ship', items: ['Docker', 'AWS', 'GitHub Actions', 'Vercel'] },
 ];

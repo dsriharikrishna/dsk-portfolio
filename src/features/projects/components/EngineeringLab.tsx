@@ -72,6 +72,41 @@ const labTopics = [
     ),
   },
   {
+    id: 'system-design',
+    title: 'System Design',
+    content: (
+      <div className="flex flex-col gap-6">
+        <div className="font-mono text-sm border border-border bg-background p-6 rounded-xl relative overflow-hidden">
+          <div className="flex flex-col items-center relative z-10">
+            <span className="text-accent font-bold">EDGE / CDN &amp; SSR (Next.js App Router)</span>
+            <div className="w-[1px] h-5 bg-border my-2"></div>
+            <div className="flex flex-wrap justify-center gap-4">
+              <span className="bg-secondary px-3 py-1.5 rounded">Auth &amp; RBAC</span>
+              <span className="bg-secondary px-3 py-1.5 rounded">
+                Query Cache &amp; Optimistic UI
+              </span>
+            </div>
+            <div className="w-[1px] h-5 bg-border my-2"></div>
+            <span className="text-primary font-bold">API Gateway &amp; Rate Limiting</span>
+            <div className="w-[1px] h-5 bg-border my-2"></div>
+            <div className="flex flex-wrap justify-center gap-4">
+              <span className="bg-card border border-border px-3 py-1.5 rounded">
+                PostgreSQL + Prisma
+              </span>
+              <span className="bg-card border border-border px-3 py-1.5 rounded">
+                S3 Media &amp; Async Jobs
+              </span>
+            </div>
+          </div>
+        </div>
+        <p className="text-muted-foreground leading-relaxed">
+          Designing scalable web systems end-to-end: edge caching, RBAC boundaries, resilient API
+          contracts, optimistic client updates, and decoupled storage for media-heavy SaaS apps.
+        </p>
+      </div>
+    ),
+  },
+  {
     id: 'performance',
     title: 'Performance',
     content: (

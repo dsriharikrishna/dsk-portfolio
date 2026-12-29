@@ -16,7 +16,7 @@ export const experiences: Experience[] = [
       'Resolved QA issues, improved application performance, optimized state management, and delivered responsive production-ready interfaces.',
       'Worked with Git, GitHub, Docker, AWS S3, EC2, Vercel, and CI/CD-oriented development workflows.',
     ],
-    image: '/signitives.png',
+    image: '/signitives.webp',
   },
 
   {
@@ -29,6 +29,6 @@ export const experiences: Experience[] = [
       'Worked with Git and collaborative development workflows.',
       'Strengthened fundamentals of frontend development, responsive design, and web development.',
     ],
-    image: '/intern pe.png',
+    image: '/intern-pe.webp',
   },
 ];

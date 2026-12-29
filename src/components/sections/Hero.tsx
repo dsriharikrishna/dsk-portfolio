@@ -26,19 +26,14 @@ export default function Hero() {
       {/* Ambient Background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <Meteors number={20} />
+        <Meteors number={12} />
       </div>
       <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-accent opacity-20 blur-[100px]"></div>
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         {/* Left Content */}
         <div className="flex flex-col items-start gap-4 sm:gap-5 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-3"
-          >
+          <div className="flex items-center gap-3">
             <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
@@ -46,25 +41,15 @@ export default function Hero() {
             <span className="font-mono text-xs tracking-wider text-muted-foreground uppercase font-medium">
               Frontend Engineer · Product Engineer
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight leading-tight"
-          >
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black font-heading tracking-tight leading-tight">
             Building scalable digital products
             <br />
             <span className="text-muted-foreground">with modern frontend engineering.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-col gap-3"
-          >
+          <div className="flex flex-col gap-3">
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl">
               I&apos;m a frontend-focused engineer with 2+ years of experience building responsive
               web applications, enterprise dashboards, and SaaS platforms using React, Next.js, and
@@ -85,14 +70,9 @@ export default function Hero() {
                 Available for Select Projects
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap gap-3 w-full sm:w-auto"
-          >
+          <div className="flex flex-wrap gap-3 w-full sm:w-auto">
             <Button asChild size="lg" className="font-semibold shadow-md">
               <Link href="/projects">
                 Explore Projects
@@ -108,14 +88,9 @@ export default function Hero() {
                 Resume
               </Link>
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="pt-4 border-t border-border/40 w-full flex flex-wrap gap-2 items-center"
-          >
+          <div className="pt-4 border-t border-border/40 w-full flex flex-wrap gap-2 items-center">
             <span className="text-xs font-mono text-muted-foreground mr-1 uppercase tracking-wider">
               Core:
             </span>
@@ -133,7 +108,7 @@ export default function Hero() {
                 {tech}
               </Badge>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Right Content - System Architecture Visual */}
