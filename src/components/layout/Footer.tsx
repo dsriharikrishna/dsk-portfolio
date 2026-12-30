@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <Meteors number={20} />
       </div>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="mx-auto flex w-full flex-col gap-8 px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Footer Top */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           {/* Identity */}
@@ -51,6 +51,10 @@ export default function Footer() {
             <span>•</span>
             <Link href="/#skills" className="hover:text-foreground transition-colors">
               Skills
+            </Link>
+            <span>•</span>
+            <Link href="/learnings" className="hover:text-foreground transition-colors">
+              Learnings
             </Link>
             <span>•</span>
             <Link href="/services" className="hover:text-foreground transition-colors">

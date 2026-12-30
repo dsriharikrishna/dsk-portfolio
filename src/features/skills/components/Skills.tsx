@@ -18,7 +18,7 @@ export default function Skills() {
       id="skills"
       className="w-full relative bg-secondary/10 flex flex-col py-12 sm:py-16 lg:py-20 border-t border-border/50 overflow-hidden"
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="mx-auto flex w-full flex-col gap-8 px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           tag="SKILLS & PROFICIENCIES"
           title="Technical"

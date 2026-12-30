@@ -12,6 +12,7 @@ const navItems = [
   { name: 'Home', href: '/' },
   { name: 'Projects', href: '/projects' },
   { name: 'Engineer Lab', href: '/engineer' },
+  { name: 'Learnings', href: '/learnings' },
   { name: 'Recruiter', href: '/recruiter' },
   { name: 'Services', href: '/#services' },
   { name: 'Contact', href: '/contact' },
@@ -51,7 +52,7 @@ export default function Navbar() {
         className="fixed top-3 sm:top-5 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 lg:px-8"
       >
         <div
-          className={`mx-auto flex w-full max-w-7xl items-center justify-between gap-4 p-1.5 sm:p-2 rounded-full border transition-all duration-300 backdrop-blur-xl ${
+          className={`mx-auto flex w-full items-center justify-between gap-4 p-1.5 sm:p-2 rounded-full border transition-all duration-300 backdrop-blur-xl ${
             isScrolled
               ? 'bg-background/85 border-border/70 shadow-2xl shadow-black/60'
               : 'bg-background/50 border-border/30'

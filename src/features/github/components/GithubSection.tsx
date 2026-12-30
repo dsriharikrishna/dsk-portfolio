@@ -14,7 +14,7 @@ export default function GithubSection() {
 
   return (
     <section className="w-full py-12 sm:py-16 lg:py-20 relative border-t border-border/50">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -30,7 +30,7 @@ export default function GithubSection() {
           />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center w-full max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center w-full">
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4">
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Explore my public repositories, architectural prototypes, and engineering

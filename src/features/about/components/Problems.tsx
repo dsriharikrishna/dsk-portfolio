@@ -51,7 +51,7 @@ export default function Problems() {
       id="problems"
       className="py-8 md:py-12 relative bg-secondary/20 border-t border-border/50 overflow-hidden"
     >
-      <div className="container mx-auto px-6 relative z-10 max-w-7xl flex flex-col gap-8 md:gap-10">
+      <div className="container mx-auto px-6 relative z-10 flex flex-col gap-8 md:gap-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
