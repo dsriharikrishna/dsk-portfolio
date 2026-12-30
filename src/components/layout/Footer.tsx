@@ -53,10 +53,6 @@ export default function Footer() {
               Skills
             </Link>
             <span>•</span>
-            <Link href="/learnings" className="hover:text-foreground transition-colors">
-              Learnings
-            </Link>
-            <span>•</span>
             <Link href="/services" className="hover:text-foreground transition-colors">
               Services
             </Link>
